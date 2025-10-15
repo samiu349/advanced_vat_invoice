@@ -1,0 +1,17 @@
+<odoo>
+    <template id="report_invoice_document_inherit_qr_above_invoice" inherit_id="account.report_invoice_document">
+        <!-- Place QR directly above the Invoice Title -->
+        <xpath expr="//t[@t-set='layout_document_title']" position="before">
+            <t t-if="o.qr">
+                <div class="text-center mb-2" style="margin-bottom: 5rem;">
+                    <img t-attf-src="data:image/png;base64, {{o.qr}}"
+                         style="width:100px;height:110px;"/>
+                    <br/>
+                    <strong style="font-size:10px;">فاتورة ضريبية مبسطة</strong>
+                    <br/>
+                    <span style="font-size:9px;">Simplified Tax Invoice</span>
+                </div>
+            </t>
+        </xpath>
+    </template>
+</odoo>
